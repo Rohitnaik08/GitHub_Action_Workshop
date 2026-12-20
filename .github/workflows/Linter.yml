@@ -1,0 +1,17 @@
+name: linter check
+
+on:
+  push: 
+    paths: "*.py"
+
+jobs:
+  lintercheke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone the code
+        uses: actions/checkout@v7
+      - name: install ruff
+        run : pip install ruff
+      - name: run the ruff
+        run: ruff check .
+  
